@@ -1,6 +1,22 @@
 {
-  "generatedAt": "2026-11-27T01:23:17.416Z",
+  "generatedAt": "2026-12-01T15:06:22.445Z",
   "items": [
+    {
+      "type": "comment",
+      "createdAt": "2026-12-01T09:25:50Z",
+      "author": "pengduck",
+      "excerpt": "어렵군요.. 공부가 필요해요🤔",
+      "postUrl": "https://persica.co.kr/lab/engineering/distributed/1240012/",
+      "url": "https://github.com/shalwxy/shalwxy.github.io/discussions/14#discussioncomment-20048708"
+    },
+    {
+      "type": "reaction",
+      "createdAt": "2026-12-01T09:25:15Z",
+      "author": "pengduck",
+      "content": "THUMBS_UP",
+      "postUrl": "https://persica.co.kr/lab/engineering/distributed/1240012/",
+      "url": "https://github.com/shalwxy/shalwxy.github.io/discussions/14"
+    },
     {
       "type": "reaction",
       "createdAt": "2026-11-25T21:58:09Z",
