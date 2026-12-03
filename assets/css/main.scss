@@ -17,6 +17,17 @@ $overlay-tooltip-bg: rgba(0, 0, 0, 0.85);
   }
 }
 
+/* iOS 사파리는 onclick/cursor:pointer가 없는 일반 요소(div, body 등)를 탭해도 click 이벤트를
+   위로 올려보내지 않는다. 알림·삼선 메뉴 패널의 "바깥을 클릭하면 닫힘"은 document 레벨
+   click 리스너로 구현돼 있는데(head/custom.html), 이 버그 때문에 아이폰에서 배경을 탭해도
+   이벤트 자체가 안 올라와 패널이 안 닫혔다. body를 클릭 가능한 요소로 인식시키면 이벤트가
+   정상적으로 발생한다. 데스크톱은 이 버그가 없고 커서 모양만 바뀌면 어색하니 터치 기기에만 적용한다. */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    cursor: pointer;
+  }
+}
+
 /* 상단 masthead 고정 (스크롤해도 상단에 붙어있음) */
 .masthead {
   position: sticky;
