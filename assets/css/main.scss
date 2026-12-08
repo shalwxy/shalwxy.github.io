@@ -938,11 +938,17 @@ footer.page__meta {
 /* 글 목록/태그 아카이브의 "맨 위로 이동"은 .page__meta 같은 축소 컨텍스트 밖에 있어서
    위 footer 쪽과 달리 바로 $type-size-6(0.75배 적용한 크기)을 쓰면 된다. 위쪽 여백도 둔다.
    두 군데 모두 커버해야 한다 — folder.html(.page__content 바로 아래)과
-   태그 아카이브 페이지(lab|essay|playground)/tags.md(.taxonomy__section 안, 태그마다 한 번씩). */
+   태그 아카이브 페이지(lab|essay|playground)/tags.md(.taxonomy__section 안, 태그마다 한 번씩).
+   글자색도 footer.page__meta 쪽과 맞춘다 — 그쪽은 테마 기본 규칙(.page__meta { a { color:
+   inherit; } })으로 메타 텍스트와 같은 $muted-text-color가 적용되는데, 여긴 .page__meta
+   바깥이라 그 규칙이 안 걸려 기본 링크색(파란 계열)이 그대로 나왔다. 버튼처럼 보이게 만든
+   의도(위 .back-to-top 규칙 참고)에 맞춰 "본문 링크"가 아니라 "보조 내비게이션"으로 읽히도록
+   명시적으로 같은 색을 준다. */
 .page__content > .back-to-top,
 .page__content .taxonomy__section > .back-to-top {
   margin-top: 2.5em;
   font-size: $type-size-6;
+  color: $muted-text-color;
 }
 
 /* 글에서 태그를 눌러 /lab/tags/#태그 같은 주소로 들어오면 브라우저가 #태그 섹션을 뷰포트
