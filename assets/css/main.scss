@@ -943,12 +943,21 @@ footer.page__meta {
    inherit; } })으로 메타 텍스트와 같은 $muted-text-color가 적용되는데, 여긴 .page__meta
    바깥이라 그 규칙이 안 걸려 기본 링크색(파란 계열)이 그대로 나왔다. 버튼처럼 보이게 만든
    의도(위 .back-to-top 규칙 참고)에 맞춰 "본문 링크"가 아니라 "보조 내비게이션"으로 읽히도록
-   명시적으로 같은 색을 준다. */
+   명시적으로 같은 색을 준다.
+
+   이 규칙과 위 .back-to-top:hover는 둘 다 클래스 2개짜리라 명시도가 같다 — 트위터/페이스북/
+   링크드인 공유 버튼(위 .page__meta-share .btn--twitter 주석 참고)과 똑같은 문제라, hover도
+   같은 명시도로 재정의해 흰 글자가 덮이지 않게 한다. 이걸 빠뜨리면 호버 시 바탕색($primary-color)
+   위에 $muted-text-color 글자가 얹혀 명암비가 1.25:1까지 떨어져 거의 안 보인다. */
 .page__content > .back-to-top,
 .page__content .taxonomy__section > .back-to-top {
   margin-top: 2.5em;
   font-size: $type-size-6;
   color: $muted-text-color;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 /* 글에서 태그를 눌러 /lab/tags/#태그 같은 주소로 들어오면 브라우저가 #태그 섹션을 뷰포트
