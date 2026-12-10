@@ -10,25 +10,8 @@
   {% assign title = post.title %}
 {% endif %}
 
-{% comment %}
-  draft/practice/daily(매일 글쓰기)는 excerpt를 따로 쓰지 않기로 했다. 목록에서는 본문의
-  '주의' 섹션(📌 표시) 첫 문장만 보여준다 — 헤딩 텍스트는 "주의"/"오늘의 주의" 등으로 바뀔 수
-  있어 이모지(📌)와 헤딩 닫는 태그(</h3>)만으로 경계를 잡는다.
-{% endcomment %}
-{% assign daily_excerpt = nil %}
-{% if post.collection == "draft" and post.path contains "/practice/daily/" %}
-  {% assign attention_parts = post.content | split: "📌" %}
-  {% if attention_parts.size > 1 %}
-    {% assign attention_body = attention_parts[1] | split: "</h3>" %}
-    {% if attention_body.size > 1 %}
-      {% assign attention_text = attention_body[1] | strip_html | strip %}
-      {% assign first_sentence = attention_text | split: "." | first | strip %}
-      {% if first_sentence != "" %}
-        {% assign daily_excerpt = first_sentence | append: "." %}
-      {% endif %}
-    {% endif %}
-  {% endif %}
-{% endif %}
+{% include daily-attention-excerpt.html collection=post.collection path=post.path content=post.content %}
+{% assign daily_excerpt = daily_attention_excerpt %}
 
 <div class="{{ include.type | default: 'list' }}__item">
   <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork"{% if post.locale %} lang="{{ post.locale }}"{% endif %}>

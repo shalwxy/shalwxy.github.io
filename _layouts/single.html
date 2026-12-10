@@ -28,7 +28,14 @@ layout: default
 
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% comment %}
+      업스트림 원본은 여기서 바로 page.excerpt를 쓰지만, draft/practice/daily(매일 글쓰기)는
+      excerpt를 따로 쓰지 않기로 했다 — seo.html/archive-single.html과 동일하게 '주의' 섹션
+      첫 문장으로 대체한다.
+    {% endcomment %}
+    {% include daily-attention-excerpt.html collection=page.collection path=page.path content=page.content %}
+    {% assign page_description = daily_attention_excerpt | default: page.excerpt %}
+    {% if page_description %}<meta itemprop="description" content="{{ page_description | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
     {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 
