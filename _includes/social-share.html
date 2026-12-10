@@ -12,10 +12,15 @@
 
   {%- if site.kakao.js_key and site.kakao.js_key != "" -%}
     {%- assign share_image = page.header.teaser | default: page.header.overlay_image -%}
+    {%- comment -%}
+      draft/practice/daily(매일 글쓰기)는 excerpt를 따로 쓰지 않기로 했다 — seo.html/
+      archive-single.html/single.html과 동일하게 '주의' 섹션 첫 문장으로 대체한다.
+    {%- endcomment -%}
+    {%- include daily-attention-excerpt.html collection=page.collection path=page.path content=page.content -%}
     <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
     <button type="button" class="btn btn--kakao" id="kakao-share-btn"
       data-title="{{ page.title | markdownify | strip_html | strip_newlines | escape }}"
-      data-desc="{{ page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | truncate: 100 | escape }}"
+      data-desc="{{ daily_attention_excerpt | default: page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | truncate: 100 | escape }}"
       {% if share_image %}data-image="{{ share_image | absolute_url }}"{% endif %}
       data-url="{{ page.url | absolute_url }}"
       title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} {{ site.data.ui-text[site.locale].kakao_share_label | default: 'KakaoTalk' }}">
