@@ -39,7 +39,27 @@
 
 {%- assign canonical_url = page.canonical_url | default: page.url | replace: "/index.html", "/" | absolute_url %}
 
-{%- assign seo_description = page.description | default: page.excerpt | default: site.description -%}
+{%- comment -%}
+  draft/practice/daily(매일 글쓰기)는 excerpt를 따로 쓰지 않는다 — archive-single.html의 목록
+  표시와 동일하게, 공유 미리보기(og:description)도 본문 '주의' 섹션(📌 표시) 첫 문장만 쓴다.
+  헤딩 텍스트는 바뀔 수 있어 이모지(📌)와 헤딩 닫는 태그(</h3>)만으로 경계를 잡는다.
+{%- endcomment -%}
+{%- assign daily_description = nil -%}
+{%- if page.collection == "draft" and page.path contains "/practice/daily/" -%}
+  {%- assign attention_parts = page.content | split: "📌" -%}
+  {%- if attention_parts.size > 1 -%}
+    {%- assign attention_body = attention_parts[1] | split: "</h3>" -%}
+    {%- if attention_body.size > 1 -%}
+      {%- assign attention_text = attention_body[1] | strip_html | strip -%}
+      {%- assign first_sentence = attention_text | split: "." | first | strip -%}
+      {%- if first_sentence != "" -%}
+        {%- assign daily_description = first_sentence | append: "." -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign seo_description = page.description | default: daily_description | default: page.excerpt | default: site.description -%}
 {%- if seo_description -%}
   {%- assign seo_description = seo_description | markdownify | strip_html | newline_to_br | strip_newlines | replace: '<br />', ' ' | escape_once | strip -%}
 {%- endif -%}
