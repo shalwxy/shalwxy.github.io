@@ -2,7 +2,8 @@
   draft/practice/daily(매일 글쓰기) 글은 excerpt를 따로 쓰지 않기로 했다. 대신 본문의 '주의'
   섹션(📌 표시) 첫 문장을 뽑아 목록 요약과 description/og:description 메타 태그에 공통으로
   쓴다 — 헤딩 텍스트는 "주의"/"오늘의 주의" 등으로 바뀔 수 있어 이모지(📌)와 헤딩 닫는 태그(</h3>)
-  만으로 경계를 잡는다.
+  로 시작 경계를, 다음 섹션과의 구분자인 <hr />로 끝 경계를 잡는다(</h3>만으로 끝을 자르면 바로
+  다음 섹션 헤딩 텍스트까지 끌려온다).
 
   호출하는 쪽에서 collection / path / content를 넘겨야 하고, 결과는 daily_attention_excerpt에
   담긴다(해당 없으면 nil). 사용 예:
@@ -14,7 +15,8 @@
   {%- if attention_parts.size > 1 -%}
     {%- assign attention_body = attention_parts[1] | split: "</h3>" -%}
     {%- if attention_body.size > 1 -%}
-      {%- assign attention_text = attention_body[1] | strip_html | strip -%}
+      {%- assign attention_section = attention_body[1] | split: "<hr" | first -%}
+      {%- assign attention_text = attention_section | strip_html | strip -%}
       {%- assign first_sentence = attention_text | split: "." | first | strip -%}
       {%- if first_sentence != "" -%}
         {%- assign daily_attention_excerpt = first_sentence | append: "." -%}
