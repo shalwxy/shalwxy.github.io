@@ -5,13 +5,21 @@
   로 시작 경계를, 다음 섹션과의 구분자인 <hr />로 끝 경계를 잡는다(</h3>만으로 끝을 자르면 바로
   다음 섹션 헤딩 텍스트까지 끌려온다).
 
-  호출하는 쪽에서 collection / path / content를 넘겨야 하고, 결과는 daily_attention_excerpt에
+  page.content/post.content가 아니라 page.excerpt/post.excerpt를 받는다 — content는 그
+  문서가 아직 자기 차례로 렌더되기 전(예: category_list.html에서 아직 렌더되지 않은, 더 나중에
+  쓴 글을 siblings로 참조할 때)이면 Liquid/마크다운 변환 전 원본 텍스트라 "</h3>" 같은 태그가
+  아예 없어 split이 실패한다. excerpt는 Jekyll이 문서별로 그때그때 독립적으로 변환해주므로 이
+  문제가 없다 — 대신 excerpt 경계(_config.yml의 draft/practice/daily excerpt_separator:
+  "\n\n---\n\n")가 '주의' 섹션 끝에서 끊기도록 맞춰뒀다.
+
+  호출하는 쪽에서 collection / path / excerpt를 넘겨야 하고, 결과는 daily_attention_excerpt에
   담긴다(해당 없으면 nil). 사용 예:
-  {% include daily-attention-excerpt.html collection=page.collection path=page.path content=page.content %}
+  {% include daily-attention-excerpt.html collection=page.collection path=page.path excerpt=page.excerpt %}
 {%- endcomment -%}
 {%- assign daily_attention_excerpt = nil -%}
 {%- if include.collection == "draft" and include.path contains "/practice/daily/" -%}
-  {%- assign attention_parts = include.content | split: "📌" -%}
+  {%- assign excerpt_html = include.excerpt | markdownify -%}
+  {%- assign attention_parts = excerpt_html | split: "📌" -%}
   {%- if attention_parts.size > 1 -%}
     {%- assign attention_body = attention_parts[1] | split: "</h3>" -%}
     {%- if attention_body.size > 1 -%}

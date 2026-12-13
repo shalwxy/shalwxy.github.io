@@ -10,7 +10,7 @@
   {% assign title = post.title %}
 {% endif %}
 
-{% include daily-attention-excerpt.html collection=post.collection path=post.path content=post.content %}
+{% include daily-attention-excerpt.html collection=post.collection path=post.path excerpt=post.excerpt %}
 {% assign daily_excerpt = daily_attention_excerpt %}
 
 <div class="{{ include.type | default: 'list' }}__item">

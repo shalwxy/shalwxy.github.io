@@ -39,7 +39,7 @@
 
 {%- assign canonical_url = page.canonical_url | default: page.url | replace: "/index.html", "/" | absolute_url %}
 
-{%- include daily-attention-excerpt.html collection=page.collection path=page.path content=page.content -%}
+{%- include daily-attention-excerpt.html collection=page.collection path=page.path excerpt=page.excerpt -%}
 
 {%- assign seo_description = page.description | default: daily_attention_excerpt | default: page.excerpt | default: site.description -%}
 {%- if seo_description -%}
