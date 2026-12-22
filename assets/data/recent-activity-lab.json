@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-01T15:06:22.445Z",
+  "generatedAt": "2026-12-22T13:25:07.490Z",
   "items": [
+    {
+      "type": "reaction",
+      "createdAt": "2026-12-22T09:53:18Z",
+      "author": "pengduck",
+      "content": "THUMBS_UP",
+      "postUrl": "https://persica.co.kr/lab/engineering/ops/1250003/",
+      "url": "https://github.com/shalwxy/shalwxy.github.io/discussions/19"
+    },
     {
       "type": "comment",
       "createdAt": "2026-12-01T09:25:50Z",
