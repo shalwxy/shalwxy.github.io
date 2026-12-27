@@ -170,6 +170,21 @@ header .page__title + .page__meta {
   }
 }
 
+/* 본문 소제목(h2 등) 앞에 붙는 작은 라벨 배지. 위 태그 배지와 같은 톤(연한 primary 배경)을
+   쓰되, 링크가 아니라 정적 텍스트라서 hover 효과는 넣지 않는다. 헤딩 폰트 크기를 그대로
+   물려받으므로 font-size로 다시 눌러준다. */
+.heading-kicker {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  margin-right: 0.3em;
+  border-radius: 999px;
+  background: mix($primary-color, $background-color, 10%);
+  color: $primary-color;
+  font-size: 0.5em;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
 /* 공유 버튼: 테마 기본은 글 하단에 독립 섹션(.page__share)으로 떨어져 있는데, 이 블로그는
    날짜·읽는시간 줄 우측에 붙인다. 하단 전용이던 가운데 정렬·상단 여백·구분선 스타일은
    더 필요 없으므로 지운다. 또한 테마는 사이드바(toc_sticky 등) 레이아웃에서
