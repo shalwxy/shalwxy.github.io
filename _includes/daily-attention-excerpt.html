@@ -1,9 +1,10 @@
 {%- comment -%}
-  draft/practice/daily(매일 글쓰기) 글은 excerpt를 따로 쓰지 않기로 했다. 대신 본문의 '주의'
-  섹션(📌 표시) 첫 문장을 뽑아 목록 요약과 description/og:description 메타 태그에 공통으로
-  쓴다 — 헤딩 텍스트는 "주의"/"오늘의 주의" 등으로 바뀔 수 있어 이모지(📌)와 헤딩 닫는 태그(</h3>)
-  로 시작 경계를, 다음 섹션과의 구분자인 <hr />로 끝 경계를 잡는다(</h3>만으로 끝을 자르면 바로
-  다음 섹션 헤딩 텍스트까지 끌려온다).
+  draft/practice/daily(매일 글쓰기)와 draft/reflection/craft(창작론) 글은 excerpt를 따로
+  쓰지 않기로 했다. 대신 본문의 '주의'/'출처' 섹션(각각 📌/📚 표시) 첫 문장을 뽑아 목록 요약과
+  description/og:description 메타 태그에 공통으로 쓴다 — 헤딩 텍스트는 "주의"/"오늘의 주의"
+  등으로 바뀔 수 있어 이모지(📌, 📚)와 헤딩 닫는 태그(daily는 </h3>, craft는 </h2>)로 시작
+  경계를, 다음 섹션과의 구분자인 <hr />로 끝 경계를 잡는다(헤딩 닫는 태그만으로 끝을 자르면
+  바로 다음 섹션 헤딩 텍스트까지 끌려온다).
 
   page.content/post.content가 아니라 page.excerpt/post.excerpt를 받는다 — content는 그
   문서가 아직 자기 차례로 렌더되기 전(예: category_list.html에서 아직 렌더되지 않은, 더 나중에
@@ -26,6 +27,20 @@
       {%- assign attention_section = attention_body[1] | split: "<hr" | first -%}
       {%- assign attention_text = attention_section | strip_html | strip -%}
       {%- assign first_sentence = attention_text | split: "." | first | strip -%}
+      {%- if first_sentence != "" -%}
+        {%- assign daily_attention_excerpt = first_sentence | append: "." -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- elsif include.collection == "draft" and include.path contains "/reflection/craft/" -%}
+  {%- assign excerpt_html = include.excerpt | markdownify -%}
+  {%- assign source_parts = excerpt_html | split: "📚" -%}
+  {%- if source_parts.size > 1 -%}
+    {%- assign source_body = source_parts[1] | split: "</h2>" -%}
+    {%- if source_body.size > 1 -%}
+      {%- assign source_section = source_body[1] | split: "<hr" | first -%}
+      {%- assign source_text = source_section | strip_html | strip -%}
+      {%- assign first_sentence = source_text | split: "." | first | strip -%}
       {%- if first_sentence != "" -%}
         {%- assign daily_attention_excerpt = first_sentence | append: "." -%}
       {%- endif -%}
