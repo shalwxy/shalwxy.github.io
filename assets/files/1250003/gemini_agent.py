@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-블로그 포스트 "스펙 한 장으로 구현부터 MR까지: CI에 심은 에이전트"의 참고 자료 - 운영 중인
+블로그 포스트 "스펙 한 장으로 구현부터 MR까지: CI에 심은 에이전트"의 전체 코드 - 운영 중인
 스크립트를 그대로 가져온 것(회사/레포 식별 정보 없음).
 
 Gemini API(Interactions API, generativelanguage.googleapis.com/v1beta/interactions)를
